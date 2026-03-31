@@ -1,0 +1,20 @@
+flowchart TD
+  M[Mnemonic seed phrase\nBIP-39] --> S[Master seed]
+  S --> HD[HD wallet root]
+  HD --> PK[Child private key]
+  PK --> PUB[Public key]
+  PUB --> HASH[keccak256 hash]
+  HASH --> ADDR[EOA address]
+  PK --> SIGN[Sign purchasePolicy or fileClaim tx]
+  SIGN --> VERIFY[Network verifies signature]
+  VERIFY --> MSG[msg.sender inside InsurancePolicy.sol]
+  M -. backup only .-> SAFE[Never sent on-chain]
+  PK -. local only .-> LOCAL[Stays inside wallet]
+  classDef secret fill:#301E36,stroke:#FF4FD8,color:#F5F7FB,stroke-width:2px;
+  classDef wallet fill:#102E2B,stroke:#18D39E,color:#F5F7FB,stroke-width:2px;
+  classDef chain fill:#132740,stroke:#2ED8FF,color:#F5F7FB,stroke-width:2px;
+  classDef note fill:#201B14,stroke:#FFC857,color:#F5F7FB,stroke-width:1.5px,stroke-dasharray: 4 3;
+  class M,S,PK secret;
+  class HD,PUB,HASH,ADDR,SIGN wallet;
+  class VERIFY,MSG chain;
+  class SAFE,LOCAL note;

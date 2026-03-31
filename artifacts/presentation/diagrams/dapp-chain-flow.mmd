@@ -1,0 +1,17 @@
+flowchart LR
+  UI[React + ethers.js UI] -->|eth_requestAccounts| MM[MetaMask wallet]
+  MM -->|signs tx with private key| TX[Signed transaction]
+  TX --> RPC[Hardhat RPC / chainId 31337]
+  RPC --> EVM[EVM execution]
+  EVM --> SC[InsurancePolicy.sol]
+  SC --> MAPS[Mappings: policies, claims, userPolicies]
+  SC --> EVENTS[Events: purchase, premium, claim, approval]
+  SC --> PAYOUT[ETH payout to claimant wallet]
+  classDef ui fill:#132740,stroke:#2ED8FF,color:#F5F7FB,stroke-width:2px;
+  classDef wallet fill:#102E2B,stroke:#18D39E,color:#F5F7FB,stroke-width:2px;
+  classDef chain fill:#1C2345,stroke:#8B7CFF,color:#F5F7FB,stroke-width:2px;
+  classDef result fill:#332414,stroke:#FFC857,color:#F5F7FB,stroke-width:2px;
+  class UI,TX ui;
+  class MM wallet;
+  class RPC,EVM,SC,MAPS,EVENTS chain;
+  class PAYOUT result;
