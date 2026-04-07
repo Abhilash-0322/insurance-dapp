@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { ethers } from 'ethers';
 import { useWallet } from '../context/WalletContext.jsx';
 import { useToast } from '../hooks/useToast.js';
@@ -34,6 +34,11 @@ export default function Claims() {
   const [showForm, setShowForm] = useState(false);
   const [process, setProcess] = useState({ step: 0, txHash: null });
   const [form, setForm] = useState({ policyId: '', description: '', amount: '' });
+
+  const selectedPolicy = useMemo(
+    () => policies.find((policy) => String(policy.id) === String(form.policyId)) ?? null,
+    [form.policyId, policies]
+  );
 
   const loadData = useCallback(async () => {
     if (!contract || !account) return;
@@ -73,18 +78,28 @@ export default function Claims() {
     setProcess({ step: 1, txHash: null });
 
     try {
-      await delay(700);
       const amountWei = ethers.parseEther(form.amount);
+      if (selectedPolicy && amountWei > selectedPolicy.coverageAmount) {
+        error(
+          'Claim Amount Too High',
+          `This policy covers up to ${safeFormatEther(selectedPolicy.coverageAmount)} ETH.`
+        );
+        setTxLoading(false);
+        setProcess({ step: 0, txHash: null });
+        return;
+      }
+
+      await delay(1100);
       const transaction = await contract.fileClaim(form.policyId, form.description, amountWei);
 
       setProcess({ step: 2, txHash: transaction.hash });
       success('Claim Submitted', 'Your claim has entered the review lane.');
-      await delay(1150);
+      await delay(1800);
       setProcess({ step: 3, txHash: transaction.hash });
 
       await transaction.wait();
       setProcess({ step: 4, txHash: transaction.hash });
-      await delay(1350);
+      await delay(2100);
       setForm({ policyId: '', description: '', amount: '' });
       setShowForm(false);
       await loadData();
@@ -229,12 +244,18 @@ export default function Claims() {
                       className="form-input"
                       type="number"
                       min="0.001"
+                      max={selectedPolicy ? safeFormatEther(selectedPolicy.coverageAmount) : undefined}
                       step="0.001"
-                      placeholder="0.05"
+                      placeholder={selectedPolicy ? `Max ${safeFormatEther(selectedPolicy.coverageAmount)}` : '0.05'}
                       value={form.amount}
                       onChange={(event) => setForm((current) => ({ ...current, amount: event.target.value }))}
                       required
                     />
+                    {selectedPolicy ? (
+                      <p style={{ color: 'var(--t-secondary)', fontSize: 12 }}>
+                        Coverage cap: {safeFormatEther(selectedPolicy.coverageAmount)} ETH
+                      </p>
+                    ) : null}
                   </div>
                 </div>
 

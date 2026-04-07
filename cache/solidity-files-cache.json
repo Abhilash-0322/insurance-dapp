@@ -1,10 +1,206 @@
 {
   "_format": "hh-sol-cache-2",
   "files": {
-    "D:\\Work\\insurance-dapp\\contracts\\InsurancePolicy.sol": {
-      "lastModificationDate": 1775385673633,
-      "contentHash": "dfe2d5c49d3a93a48934bda317248a6f",
+    "/home/abhilash/codespace/insurancedapp/contracts/InsurancePolicy.sol": {
+      "lastModificationDate": 1775535753878,
+      "contentHash": "ee873498dcad70754423b4cb33b0fac5",
       "sourceName": "contracts/InsurancePolicy.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [
+        "./insurance/InsurancePolicyModule.sol",
+        "./insurance/InsuranceClaimModule.sol",
+        "./insurance/InsuranceAdminModule.sol"
+      ],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "InsurancePolicy"
+      ]
+    },
+    "/home/abhilash/codespace/insurancedapp/contracts/insurance/InsurancePolicyModule.sol": {
+      "lastModificationDate": 1775535753879,
+      "contentHash": "cc93c59d42936ed2e62ff24158115cdb",
+      "sourceName": "contracts/insurance/InsurancePolicyModule.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [
+        "./InsuranceModifiers.sol",
+        "./InsuranceTypes.sol"
+      ],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "InsurancePolicyModule"
+      ]
+    },
+    "/home/abhilash/codespace/insurancedapp/contracts/insurance/InsuranceClaimModule.sol": {
+      "lastModificationDate": 1775535753879,
+      "contentHash": "4ff6f82830dd0f03d3889e80204fdcc0",
+      "sourceName": "contracts/insurance/InsuranceClaimModule.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [
+        "./InsuranceModifiers.sol",
+        "./InsuranceTypes.sol"
+      ],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "InsuranceClaimModule"
+      ]
+    },
+    "/home/abhilash/codespace/insurancedapp/contracts/insurance/InsuranceAdminModule.sol": {
+      "lastModificationDate": 1775535753879,
+      "contentHash": "a9c0af0e0b637ddfbf21b075b385bdc4",
+      "sourceName": "contracts/insurance/InsuranceAdminModule.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [
+        "./InsuranceModifiers.sol",
+        "./InsuranceTypes.sol"
+      ],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "InsuranceAdminModule"
+      ]
+    },
+    "/home/abhilash/codespace/insurancedapp/contracts/insurance/InsuranceModifiers.sol": {
+      "lastModificationDate": 1775535753879,
+      "contentHash": "6923c126174a34aafedfe4cf73f24c76",
+      "sourceName": "contracts/insurance/InsuranceModifiers.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [
+        "./InsuranceStorage.sol",
+        "./InsuranceTypes.sol"
+      ],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "InsuranceModifiers"
+      ]
+    },
+    "/home/abhilash/codespace/insurancedapp/contracts/insurance/InsuranceTypes.sol": {
+      "lastModificationDate": 1775535753878,
+      "contentHash": "4745bb3ae14e09c3a170a80b5ec5baeb",
+      "sourceName": "contracts/insurance/InsuranceTypes.sol",
       "solcConfig": {
         "version": "0.8.24",
         "settings": {
@@ -34,7 +230,45 @@
         "^0.8.24"
       ],
       "artifacts": [
-        "InsurancePolicy"
+        "InsuranceTypes"
+      ]
+    },
+    "/home/abhilash/codespace/insurancedapp/contracts/insurance/InsuranceStorage.sol": {
+      "lastModificationDate": 1775535753879,
+      "contentHash": "2bebd3efed633b9d3273d6bc7d8d8438",
+      "sourceName": "contracts/insurance/InsuranceStorage.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [
+        "./InsuranceTypes.sol"
+      ],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "InsuranceStorage"
       ]
     }
   }

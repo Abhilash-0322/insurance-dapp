@@ -1,11 +1,6 @@
 {
-  "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
   "abi": [
-    {
-      "inputs": [],
-      "stateMutability": "nonpayable",
-      "type": "constructor"
-    },
     {
       "anonymous": false,
       "inputs": [
@@ -154,7 +149,7 @@
         },
         {
           "indexed": false,
-          "internalType": "enum InsurancePolicy.PolicyType",
+          "internalType": "enum InsuranceTypes.PolicyType",
           "name": "policyType",
           "type": "uint8"
         },
@@ -312,7 +307,7 @@
           "type": "address"
         },
         {
-          "internalType": "enum InsurancePolicy.ClaimStatus",
+          "internalType": "enum InsuranceTypes.ClaimStatus",
           "name": "status",
           "type": "uint8"
         },
@@ -402,7 +397,7 @@
               "type": "address"
             },
             {
-              "internalType": "enum InsurancePolicy.ClaimStatus",
+              "internalType": "enum InsuranceTypes.ClaimStatus",
               "name": "status",
               "type": "uint8"
             },
@@ -432,7 +427,7 @@
               "type": "string"
             }
           ],
-          "internalType": "struct InsurancePolicy.Claim",
+          "internalType": "struct InsuranceTypes.Claim",
           "name": "",
           "type": "tuple"
         }
@@ -476,12 +471,12 @@
               "type": "address"
             },
             {
-              "internalType": "enum InsurancePolicy.PolicyType",
+              "internalType": "enum InsuranceTypes.PolicyType",
               "name": "policyType",
               "type": "uint8"
             },
             {
-              "internalType": "enum InsurancePolicy.PolicyStatus",
+              "internalType": "enum InsuranceTypes.PolicyStatus",
               "name": "status",
               "type": "uint8"
             },
@@ -521,7 +516,7 @@
               "type": "bool"
             }
           ],
-          "internalType": "struct InsurancePolicy.Policy",
+          "internalType": "struct InsuranceTypes.Policy",
           "name": "",
           "type": "tuple"
         }
@@ -551,7 +546,7 @@
     {
       "inputs": [
         {
-          "internalType": "enum InsurancePolicy.PolicyType",
+          "internalType": "enum InsuranceTypes.PolicyType",
           "name": "policyType",
           "type": "uint8"
         }
@@ -702,12 +697,12 @@
           "type": "address"
         },
         {
-          "internalType": "enum InsurancePolicy.PolicyType",
+          "internalType": "enum InsuranceTypes.PolicyType",
           "name": "policyType",
           "type": "uint8"
         },
         {
-          "internalType": "enum InsurancePolicy.PolicyStatus",
+          "internalType": "enum InsuranceTypes.PolicyStatus",
           "name": "status",
           "type": "uint8"
         },
@@ -777,7 +772,7 @@
     {
       "inputs": [
         {
-          "internalType": "enum InsurancePolicy.PolicyType",
+          "internalType": "enum InsuranceTypes.PolicyType",
           "name": "policyType",
           "type": "uint8"
         }

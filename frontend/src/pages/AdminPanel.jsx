@@ -102,15 +102,15 @@ export default function AdminPanel() {
       setProcess({ mode, step: 1, txHash: null });
 
       try {
-        await delay(650);
+        await delay(1000);
         const transaction = await action();
         setProcess({ mode, step: 2, txHash: transaction.hash });
-        await delay(1100);
+        await delay(1700);
         setProcess({ mode, step: 3, txHash: transaction.hash });
         await transaction.wait();
         setProcess({ mode, step: 4, txHash: transaction.hash });
         success(successTitle, successMessage);
-        await delay(1350);
+        await delay(2100);
         await loadData();
       } catch (err) {
         console.error(err);

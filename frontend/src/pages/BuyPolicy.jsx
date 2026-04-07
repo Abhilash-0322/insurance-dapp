@@ -299,7 +299,7 @@ export default function BuyPolicy() {
 
   const scrollToTheater = async () => {
     theaterRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    await delay(900);
+    await delay(1300);
   };
 
   const handlePurchase = async () => {
@@ -313,13 +313,13 @@ export default function BuyPolicy() {
 
     try {
       await scrollToTheater();
-      await delay(800);
+      await delay(1200);
       setPurchaseStage(1);
 
-      await delay(1600);
+      await delay(2400);
       setPurchaseStage(2);
 
-      await delay(1300);
+      await delay(1800);
       const premiumWei = ethers.parseEther(selectedPolicy.premium);
       const transaction = await contract.purchasePolicy(selectedPolicy.type, { value: premiumWei });
 
@@ -327,17 +327,17 @@ export default function BuyPolicy() {
       setPurchaseStage(3);
       success('Transaction Submitted', `${selectedPolicy.label} coverage has entered the network graph.`);
 
-      await delay(1800);
+      await delay(2500);
       setPurchaseStage(4);
 
       const receipt = await transaction.wait();
       setTxHash(receipt.hash);
 
-      await delay(2100);
+      await delay(2800);
       setPurchaseStage(5);
       setPurchaseStatus('success');
       success('Policy Purchased', `${selectedPolicy.label} insurance is now active on-chain.`);
-      await delay(1200);
+      await delay(1700);
     } catch (err) {
       console.error(err);
       setPurchaseStatus('warning');
