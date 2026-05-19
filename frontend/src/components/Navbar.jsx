@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useWallet } from '../context/WalletContext.jsx';
+import { chainConfig } from '../config/chain.js';
 
 export default function Navbar() {
   const { account, connectWallet, disconnectWallet, isOwner, loading, chainId } = useWallet();
@@ -8,7 +9,9 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const shortAddress = account ? `${account.slice(0, 6)}…${account.slice(-4)}` : null;
-  const isLocalnet = chainId === 31337;
+  const expectedChainId = chainConfig.chainId;
+  const expectedChainName = chainConfig.chainName;
+  const isExpectedChain = chainId === expectedChainId;
 
   return (
     <nav className="navbar">
@@ -51,9 +54,9 @@ export default function Navbar() {
 
           {account ? (
             <div className="wallet-info">
-              {!isLocalnet ? (
-                <div className="network-warn" title="Connect MetaMask to Hardhat localhost (31337)">
-                  Wrong network: {chainId}
+              {!isExpectedChain ? (
+                <div className="network-warn" title={`Connect MetaMask to ${expectedChainName} (${expectedChainId})`}>
+                  Wrong network: {chainId ?? 'unknown'}
                 </div>
               ) : null}
 
